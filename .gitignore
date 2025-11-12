@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.env
+.env.*
+venv/
+*.sqlite3
+
+# Editor/IDE
+.vscode/
+.idea/
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node (in case front-end tooling added)
+node_modules/
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
