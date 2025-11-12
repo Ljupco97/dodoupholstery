@@ -15,21 +15,22 @@ from datetime import datetime
 app = Flask(__name__)
 CORS(app)  # Enable CORS for cross-origin requests
 
-# Email configuration - CHOOSE ONE OPTION:
+# Email configuration - use environment variables to avoid committing secrets
+# Set these environment variables in your system or your hosting provider:
+#  - SENDER_EMAIL
+#  - SENDER_PASSWORD
+#  - SMTP_SERVER (defaults to smtp-mail.outlook.com)
+#  - SMTP_PORT (defaults to 587)
+#  - RECIPIENT_EMAIL
 
-# OPTION 1: Outlook (EASIEST - works with regular password, no app password needed!)
-SMTP_SERVER = "smtp-mail.outlook.com"
-SMTP_PORT = 587
-SENDER_EMAIL = "your-email@outlook.com"  # Replace with YOUR Outlook email
-SENDER_PASSWORD = "your-outlook-password"  # Replace with YOUR Outlook password
-RECIPIENT_EMAIL = "ljupcob.design@gmail.com"  # Where to receive form submissions
+SMTP_SERVER = os.environ.get('SMTP_SERVER', 'smtp-mail.outlook.com')
+SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
+SENDER_EMAIL = os.environ.get('SENDER_EMAIL', 'your-email@outlook.com')
+SENDER_PASSWORD = os.environ.get('SENDER_PASSWORD', '')
+RECIPIENT_EMAIL = os.environ.get('RECIPIENT_EMAIL', 'ljupcob.design@gmail.com')
 
-# OPTION 2: Gmail (requires App Password - see APP_PASSWORD_GUIDE.md)
-# SMTP_SERVER = "smtp.gmail.com"
-# SMTP_PORT = 587
-# SENDER_EMAIL = "ljupcob.design@gmail.com"
-# SENDER_PASSWORD = "your-16-char-app-password"  # Get from: https://myaccount.google.com/apppasswords
-# RECIPIENT_EMAIL = "ljupcob.design@gmail.com"
+# IMPORTANT: Do NOT hard-code credentials in this file. If you committed credentials
+# previously, rotate them immediately and remove them from the git history (see README).
 
 @app.route('/send-email', methods=['POST'])
 def send_email():
